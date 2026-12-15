@@ -1,0 +1,35 @@
+name: Update daily Steam peaks
+on:
+  schedule:
+    - cron: '17 0 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/daily-peaks.yml', 'export.mjs']
+
+permissions:
+  contents: write
+
+concurrency: daily-peaks
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+      - name: Export closed UTC days
+        run: node export.mjs
+      - name: Commit only changed data
+        run: |
+          git add -- data/daily-peaks.csv
+          if git diff --cached --quiet; then
+            echo "No changes to daily peaks."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update Steam peaks through $(tail -1 data/daily-peaks.csv | cut -d, -f1) UTC"
+          git push origin HEAD:main

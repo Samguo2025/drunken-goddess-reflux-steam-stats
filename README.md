@@ -21,6 +21,8 @@ The collector timestamps successful responses and keeps the first stored reading
 
 ## Reproduce the data
 
+[GitHub Actions](https://github.com/Samguo2025/drunken-goddess-reflux-steam-stats/actions/workflows/daily-peaks.yml) checks for updates daily at 00:17 UTC. It commits the CSV only when data changes. The current UTC day stays out of the file until it ends.
+
 Run `node export.mjs` with Node.js 22 or newer. It reads the [public daily aggregates](https://steam-player-count.gl-ghua.workers.dev/v1/daily?days=366), merges them by date into the CSV and preserves older rows. No account or API key is needed. For a spot check, group the [last 31 days of observations](https://steam-player-count.gl-ghua.workers.dev/v1/history?hours=744) by UTC date and compare each count and maximum.
 
 ## Run a separate collector
