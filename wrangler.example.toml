@@ -1,0 +1,11 @@
+name = "reflux-steam-stats"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+
+[triggers]
+crons = ["*/15 * * * *"]
+
+[[d1_databases]]
+binding = "STEAM_DB"
+database_name = "reflux-steam-stats"
+database_id = "REPLACE_WITH_YOUR_D1_ID"
