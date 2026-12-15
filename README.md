@@ -4,7 +4,7 @@
 
 A Cloudflare Worker samples Steam App **4150720** every 15 minutes and stores successful readings in D1. This repository pairs the collector with a CSV of observed daily peaks, starting December 12, 2026. The first reading was at 08:39 UTC that day.
 
-For example, on December 13 the highest of 96 readings was **80,937** concurrent players. On December 14 the highest was **63,089**, also from 96 readings. Both days cover the same UTC time window.
+For the latest comparison, open the [daily peaks CSV](data/daily-peaks.csv) and compare the last two rows marked **full**. Each covers 96 quarter-hour intervals. Rows marked **partial** can miss the busiest part of a day.
 
 ## Reading the CSV
 
@@ -36,8 +36,13 @@ The published Worker uses scheduled writes and read-only HTTP endpoints. Product
 
 ## Cite a result
 
-Open the CSV on GitHub, press **y** for a link pinned to the commit, and include the UTC date, peak and sample count. For example:
+Open the CSV on GitHub, press **y** for a link pinned to the commit, and include the UTC date, peak and sample count.
 
-> Drunken Reflux, *Drunken Goddess Reflux Steam player counts*, App 4150720, 2026-12-13 UTC. Observed peak 80,937 across 96 samples.
+## Licenses
+
+- **Code** — The Worker, export script, schema and automation are available under the [MIT License](LICENSE).
+- **Data** — The [daily peaks CSV](data/daily-peaks.csv) is published under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) to the extent we hold rights in the dataset. See the [full license](data/LICENSE).
+
+When sharing the data, credit [Drunken Reflux](https://drunkenreflux.com/), link to the dataset and license, and describe any changes you made.
 
 Independent community project. No affiliation with Valve, the developer or the publisher.
